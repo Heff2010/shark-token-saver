@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # weekly, to catch shark2mqtt changing its login settings
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Login flow test
+        run: node tests/flow.test.js
+      - name: Check out shark2mqtt
+        uses: actions/checkout@v4
+        with:
+          repository: CamSoper/shark2mqtt
+          path: shark2mqtt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install shark2mqtt requirements
+        run: pip install -r shark2mqtt/requirements.txt
+      - name: Parity with shark2mqtt
+        run: SHARK2MQTT_SRC="$GITHUB_WORKSPACE/shark2mqtt" node tests/parity.test.js
+      - name: Lint the extension
+        run: npx --yes web-ext@8 lint --source-dir . --ignore-files "shark2mqtt/**" ".github/**" "tests/**"

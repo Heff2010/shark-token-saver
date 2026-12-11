@@ -10,6 +10,9 @@ It works with:
 - The Shark2MQTT Home Assistant app ([400HPMustang/shark2mqtt-addon](https://github.com/400HPMustang/shark2mqtt-addon)).
 - The Claude Shark2MQTT Home Assistant app ([Heff2010/shark2mqtt-addon-claude_fork](https://github.com/Heff2010/shark2mqtt-addon-claude_fork)), which has a **Shark token** option you can paste into.
 
+> [!NOTE]
+> **Claude Shark2MQTT is a personal test build.** It's where fixes for one robot (a UR2850ZEUS) are tried out before they're offered to the original projects. It runs its own copy of the bridge, which can lag behind the original's releases. If you install it just for the paste-in **Shark token** option, you're also signing up for that test build and its slower updates. For most people, the original app with the token file copied in (below) is the better choice.
+
 The login settings (client ID, redirect address, scopes and token format) are copied exactly from shark2mqtt's own code, and a test checks them against it.
 
 ## Install (one-time, temporary)
@@ -47,6 +50,8 @@ The refresh token is long-lived, so you normally only need to do this again if S
 ### If the app has a Shark token option (Claude Shark2MQTT)
 
 Click **Copy token** on the result page, paste it into the app's **Shark token** option, save, and start the app.
+
+This is the easiest way in, but remember Claude Shark2MQTT is a test build that may lag behind on updates (see the note at the top).
 
 ### Otherwise: copy the file into the app's data folder (HA OS)
 
